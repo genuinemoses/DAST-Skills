@@ -21,8 +21,9 @@ Then invoke any skill from Claude Code:
 
 | Skill | Command | Phase | Description |
 |-------|---------|-------|-------------|
-| Master DAST | `/dast` | — | Runs all skills sequentially (Phase 0 OSINT → Phase 1 Active) |
-| **OSINT — Leaked Secrets** | `/leaked-secrets` | 0 | GitHub, GitLab, npm, Pastebin — secrets leaked for the target |
+| Master DAST | `/dast` | — | Recon → OSINT → active skills (only relevant to detected stack) |
+| **Recon** | `/recon` | 0 | Stack fingerprinting — detects language, framework, API type, auth, WS; outputs STACK_PROFILE + skill recommendations |
+| **OSINT — Leaked Secrets** | `/leaked-secrets` | 1 | GitHub, GitLab, npm, Pastebin — secrets leaked for the target |
 | **OSINT — Google Dorks** | `/google-dorks` | 0 | Exposed .env, configs, backups, admin panels via Google search operators |
 | **OSINT — Cloud Storage** | `/cloud-storage` | 0 | S3, Firebase, GCP Storage, Azure blob — public bucket discovery |
 | SSRF | `/ssrf` | 1 | Server-Side Request Forgery |

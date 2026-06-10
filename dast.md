@@ -2,7 +2,7 @@
 
 Target: $ARGUMENTS
 
-You are running a full DAST assessment. Execute every skill below against the target sequentially. Each skill is self-contained and runs to completion before the next starts. All findings are written to separate report files under the target folder.
+You are running a full DAST assessment. Start with recon to fingerprint the stack, then execute only the skills relevant to what was detected. Skip skills that don't apply to the detected stack — this saves tokens and avoids noise. All findings are written to separate report files under the target folder.
 
 ---
 
@@ -19,9 +19,19 @@ Create REPORT_DIR. Print: "Starting full DAST run on {TARGET_DOMAIN}"
 
 ## Execution Order
 
-Run each skill in sequence. For each, print: "[Running] {SKILL_NAME}..." before starting and "[Done] {SKILL_NAME}" after.
+### Step 0 — Recon (Required First)
 
-### Phase 0 — OSINT (Pre-DAST, Passive)
+Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\recon.md
+
+This produces a STACK_PROFILE saved to `{REPORT_DIR}/stack-profile.txt`. Read it.
+
+After recon, use the skill selection table in recon.md to decide which Phase 1 and Phase 2 skills to run. Print the list of skills you will run and the ones you will skip before proceeding.
+
+---
+
+Run each selected skill in sequence. For each, print: "[Running] {SKILL_NAME}..." before starting and "[Done] {SKILL_NAME}" after. For skipped skills, print: "[Skipped] {SKILL_NAME} — not relevant to detected stack"
+
+### Phase 1 — OSINT (Passive)
 
 1.  Leaked Secrets  — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\leaked-secrets.md
 2.  Google Dorks    — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\google-dorks.md
