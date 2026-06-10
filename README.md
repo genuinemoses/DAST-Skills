@@ -19,46 +19,49 @@ Then invoke any skill from Claude Code:
 
 ## Skills
 
-| Skill | Command | Description |
-|-------|---------|-------------|
-| Master DAST | `/dast` | Runs all skills sequentially |
-| SSRF | `/ssrf` | Server-Side Request Forgery |
-| XSS | `/xss` | Reflected, Stored, DOM-based XSS |
-| IDOR | `/idor` | Insecure Direct Object Reference |
-| SQLi | `/sqli` | SQL Injection (Error, Union, Blind, Time-based) |
-| SSTI | `/ssti` | Server-Side Template Injection |
-| XXE | `/xxe` | XML External Entity Injection |
-| CMDi | `/cmdi` | OS Command Injection |
-| LFI | `/lfi` | Local File Inclusion / Path Traversal |
-| CSRF | `/csrf` | Cross-Site Request Forgery |
-| CORS | `/cors` | CORS Misconfiguration |
-| Open Redirect | `/open-redirect` | Open Redirect |
-| Auth Bypass | `/auth-bypass` | Authentication Bypass |
-| JWT | `/jwt` | JWT Vulnerabilities |
-| OAuth | `/oauth` | OAuth 2.0 Misconfiguration |
-| 2FA Bypass | `/2fa-bypass` | Two-Factor Authentication Bypass |
-| Password Reset | `/password-reset` | Password Reset Flow Vulnerabilities |
-| BAC | `/bac` | Broken Access Control / Privilege Escalation |
-| Path Traversal | `/path-traversal` | Directory / Path Traversal |
-| File Upload | `/file-upload` | Unrestricted File Upload |
-| GraphQL | `/graphql` | GraphQL Security Assessment |
-| Mass Assignment | `/mass-assignment` | Mass Assignment / Parameter Pollution |
-| Race Condition | `/race-condition` | Race Condition / TOCTOU |
-| NoSQLi | `/nosqli` | NoSQL Injection |
-| CRLF | `/crlf` | CRLF Injection / HTTP Response Splitting |
-| Clickjacking | `/clickjacking` | UI Redressing / Clickjacking |
-| CSP Bypass | `/csp-bypass` | Content Security Policy Bypass |
-| Cloud Misconfig | `/cloud-misconfig` | Cloud Storage & Service Misconfiguration |
-| Deserialization | `/deserialization` | Insecure Deserialization |
-| PostMessage | `/postmessage` | Insecure postMessage Communication |
-| Rate Limit Bypass | `/rate-limit-bypass` | Rate Limiting Bypass |
-| Info Disclosure | `/info-disclosure` | Sensitive Information Disclosure |
-| Subdomain Takeover | `/subdomain-takeover` | Subdomain Takeover |
-| Account Takeover | `/account-takeover` | Full ATO Attack Chains |
-| HTTP Smuggling | `/http-smuggling` | CL.TE, TE.CL, TE.TE, H2.CL Request Smuggling |
-| Business Logic | `/business-logic` | Negative values, workflow bypass, price manipulation, race (WSTG-BUSL) |
-| WebSocket | `/websocket` | CSWH, auth bypass, injection, IDOR via WS channels |
-| Default Credentials | `/default-credentials` | Vendor defaults across admin panels, DBs, and services |
+| Skill | Command | Phase | Description |
+|-------|---------|-------|-------------|
+| Master DAST | `/dast` | — | Runs all skills sequentially (Phase 0 OSINT → Phase 1 Active) |
+| **OSINT — Leaked Secrets** | `/leaked-secrets` | 0 | GitHub, GitLab, npm, Pastebin — secrets leaked for the target |
+| **OSINT — Google Dorks** | `/google-dorks` | 0 | Exposed .env, configs, backups, admin panels via Google search operators |
+| **OSINT — Cloud Storage** | `/cloud-storage` | 0 | S3, Firebase, GCP Storage, Azure blob — public bucket discovery |
+| SSRF | `/ssrf` | 1 | Server-Side Request Forgery |
+| XSS | `/xss` | 1 | Reflected, Stored, DOM-based XSS |
+| IDOR | `/idor` | 1 | Insecure Direct Object Reference |
+| SQLi | `/sqli` | 1 | SQL Injection (Error, Union, Blind, Time-based) |
+| SSTI | `/ssti` | 1 | Server-Side Template Injection |
+| XXE | `/xxe` | 1 | XML External Entity Injection |
+| CMDi | `/cmdi` | 1 | OS Command Injection |
+| LFI | `/lfi` | 1 | Local File Inclusion / Path Traversal |
+| CSRF | `/csrf` | 1 | Cross-Site Request Forgery |
+| CORS | `/cors` | 1 | CORS Misconfiguration |
+| Open Redirect | `/open-redirect` | 1 | Open Redirect |
+| Auth Bypass | `/auth-bypass` | 1 | Authentication Bypass |
+| JWT | `/jwt` | 1 | JWT Vulnerabilities |
+| OAuth | `/oauth` | 1 | OAuth 2.0 Misconfiguration |
+| 2FA Bypass | `/2fa-bypass` | 1 | Two-Factor Authentication Bypass |
+| Password Reset | `/password-reset` | 1 | Password Reset Flow Vulnerabilities |
+| BAC | `/bac` | 1 | Broken Access Control / Privilege Escalation |
+| Path Traversal | `/path-traversal` | 1 | Directory / Path Traversal |
+| File Upload | `/file-upload` | 1 | Unrestricted File Upload |
+| GraphQL | `/graphql` | 1 | GraphQL Security Assessment |
+| Mass Assignment | `/mass-assignment` | 1 | Mass Assignment / Parameter Pollution |
+| Race Condition | `/race-condition` | 1 | Race Condition / TOCTOU |
+| NoSQLi | `/nosqli` | 1 | NoSQL Injection |
+| CRLF | `/crlf` | 1 | CRLF Injection / HTTP Response Splitting |
+| Clickjacking | `/clickjacking` | 1 | UI Redressing / Clickjacking |
+| CSP Bypass | `/csp-bypass` | 1 | Content Security Policy Bypass |
+| Cloud Misconfig | `/cloud-misconfig` | 1 | Cloud Storage & Service Misconfiguration |
+| Deserialization | `/deserialization` | 1 | Insecure Deserialization |
+| PostMessage | `/postmessage` | 1 | Insecure postMessage Communication |
+| Rate Limit Bypass | `/rate-limit-bypass` | 1 | Rate Limiting Bypass |
+| Info Disclosure | `/info-disclosure` | 1 | Sensitive Information Disclosure |
+| Subdomain Takeover | `/subdomain-takeover` | 1 | Subdomain Takeover |
+| Account Takeover | `/account-takeover` | 1 | Full ATO Attack Chains |
+| HTTP Smuggling | `/http-smuggling` | 1 | CL.TE, TE.CL, TE.TE, H2.CL Request Smuggling |
+| Business Logic | `/business-logic` | 1 | Negative values, workflow bypass, price manipulation, race (WSTG-BUSL) |
+| WebSocket | `/websocket` | 1 | CSWH, auth bypass, injection, IDOR via WS channels |
+| Default Credentials | `/default-credentials` | 1 | Vendor defaults across admin panels, DBs, and services |
 
 ## How Each Skill Works
 

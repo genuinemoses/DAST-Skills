@@ -21,43 +21,51 @@ Create REPORT_DIR. Print: "Starting full DAST run on {TARGET_DOMAIN}"
 
 Run each skill in sequence. For each, print: "[Running] {SKILL_NAME}..." before starting and "[Done] {SKILL_NAME}" after.
 
-1.  SSRF       — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\ssrf.md
-2.  XSS        — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\xss.md
-3.  IDOR       — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\idor.md
-4.  SQLi       — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\sqli.md
-5.  SSTI       — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\ssti.md
-6.  XXE        — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\xxe.md
-7.  CMDi       — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\cmdi.md
-8.  LFI        — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\lfi.md
-9.  CSRF       — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\csrf.md
-10. CORS       — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\cors.md
-11. Open Redirect   — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\open-redirect.md
-12. Auth Bypass     — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\auth-bypass.md
-13. JWT             — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\jwt.md
-14. OAuth           — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\oauth.md
-15. 2FA Bypass      — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\2fa-bypass.md
-16. Password Reset  — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\password-reset.md
-17. BAC             — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\bac.md
-18. Path Traversal  — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\path-traversal.md
-19. File Upload     — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\file-upload.md
-20. GraphQL         — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\graphql.md
-21. Mass Assignment — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\mass-assignment.md
-22. Race Condition  — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\race-condition.md
-23. NoSQLi          — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\nosqli.md
-24. CRLF            — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\crlf.md
-25. Clickjacking    — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\clickjacking.md
-26. CSP Bypass      — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\csp-bypass.md
-27. Cloud Misconfig — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\cloud-misconfig.md
-28. Deserialization — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\deserialization.md
-29. PostMessage     — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\postmessage.md
-30. Rate Limit Bypass — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\rate-limit-bypass.md
-31. Info Disclosure — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\info-disclosure.md
-32. Subdomain Takeover — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\subdomain-takeover.md
-33. Account Takeover — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\account-takeover.md
-34. HTTP Smuggling — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\http-smuggling.md
-35. Business Logic — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\business-logic.md
-36. WebSocket — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\websocket.md
-37. Default Credentials — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\default-credentials.md
+### Phase 0 — OSINT (Pre-DAST, Passive)
+
+1.  Leaked Secrets  — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\leaked-secrets.md
+2.  Google Dorks    — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\google-dorks.md
+3.  Cloud Storage   — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\cloud-storage.md
+
+### Phase 1 — Active DAST
+
+4.  SSRF              — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\ssrf.md
+5.  XSS               — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\xss.md
+6.  IDOR              — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\idor.md
+7.  SQLi              — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\sqli.md
+8.  SSTI              — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\ssti.md
+9.  XXE               — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\xxe.md
+10. CMDi              — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\cmdi.md
+11. LFI               — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\lfi.md
+12. CSRF              — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\csrf.md
+13. CORS              — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\cors.md
+14. Open Redirect     — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\open-redirect.md
+15. Auth Bypass       — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\auth-bypass.md
+16. JWT               — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\jwt.md
+17. OAuth             — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\oauth.md
+18. 2FA Bypass        — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\2fa-bypass.md
+19. Password Reset    — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\password-reset.md
+20. BAC               — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\bac.md
+21. Path Traversal    — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\path-traversal.md
+22. File Upload       — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\file-upload.md
+23. GraphQL           — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\graphql.md
+24. Mass Assignment   — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\mass-assignment.md
+25. Race Condition    — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\race-condition.md
+26. NoSQLi            — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\nosqli.md
+27. CRLF              — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\crlf.md
+28. Clickjacking      — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\clickjacking.md
+29. CSP Bypass        — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\csp-bypass.md
+30. Cloud Misconfig   — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\cloud-misconfig.md
+31. Deserialization   — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\deserialization.md
+32. PostMessage       — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\postmessage.md
+33. Rate Limit Bypass — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\rate-limit-bypass.md
+34. Info Disclosure   — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\info-disclosure.md
+35. Subdomain Takeover — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\subdomain-takeover.md
+36. Account Takeover  — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\account-takeover.md
+37. HTTP Smuggling    — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\http-smuggling.md
+38. Business Logic    — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\business-logic.md
+39. WebSocket         — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\websocket.md
+40. Default Credentials — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\default-credentials.md
 
 ---
 
