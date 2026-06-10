@@ -55,6 +55,10 @@ Then invoke any skill from Claude Code:
 | Info Disclosure | `/info-disclosure` | Sensitive Information Disclosure |
 | Subdomain Takeover | `/subdomain-takeover` | Subdomain Takeover |
 | Account Takeover | `/account-takeover` | Full ATO Attack Chains |
+| HTTP Smuggling | `/http-smuggling` | CL.TE, TE.CL, TE.TE, H2.CL Request Smuggling |
+| Business Logic | `/business-logic` | Negative values, workflow bypass, price manipulation, race (WSTG-BUSL) |
+| WebSocket | `/websocket` | CSWH, auth bypass, injection, IDOR via WS channels |
+| Default Credentials | `/default-credentials` | Vendor defaults across admin panels, DBs, and services |
 
 ## How Each Skill Works
 

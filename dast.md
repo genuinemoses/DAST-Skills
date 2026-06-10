@@ -54,6 +54,10 @@ Run each skill in sequence. For each, print: "[Running] {SKILL_NAME}..." before 
 31. Info Disclosure — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\info-disclosure.md
 32. Subdomain Takeover — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\subdomain-takeover.md
 33. Account Takeover — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\account-takeover.md
+34. HTTP Smuggling — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\http-smuggling.md
+35. Business Logic — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\business-logic.md
+36. WebSocket — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\websocket.md
+37. Default Credentials — Read and execute: C:\Users\Harikrishna_Valugond\.claude\commands\default-credentials.md
 
 ---
 
