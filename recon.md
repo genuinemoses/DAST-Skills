@@ -6,12 +6,26 @@ Identify the technology stack, API type, auth mechanism, and infrastructure of t
 
 ---
 
-## Setup
+## Phase 1 — Normalize Target & Resolve Output
 
-- TARGET_DOMAIN = domain only from $ARGUMENTS (strip scheme, path, port)
-- BASE_URL = https://{TARGET_DOMAIN}
-- REPORT_DIR = C:\Users\Harikrishna_Valugond\Claude\reports\{TARGET_DOMAIN}
-- Create REPORT_DIR if it doesn't exist
+Load configuration:
+  Read config.json from the project root: ./.claude/config.json
+  If missing or unreadable, use built-in defaults:
+  - reportDir         = ./reports
+  - reportFormat      = md
+  - subfolderByDomain = true
+
+Set:
+- SKILL_NAME    = "recon"
+- TARGET_URL    = $ARGUMENTS
+- TARGET_DOMAIN = domain only from TARGET_URL (strip scheme, path, port)
+- BASE_URL      = https://{TARGET_DOMAIN}
+- REPORT_BASE   = config.reportDir   # relative paths resolve against project root
+- REPORT_DIR    = subfolderByDomain ? {REPORT_BASE}/{TARGET_DOMAIN} : {REPORT_BASE}
+- REPORT_FILE   = {REPORT_DIR}/{SKILL_NAME}.{config.reportFormat}
+
+Ensure REPORT_DIR exists (create recursively if missing).
+Echo the resolved REPORT_FILE path before writing.
 
 ---
 

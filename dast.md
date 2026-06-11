@@ -11,15 +11,15 @@ You are running a full DAST assessment. Start with recon to fingerprint the stac
 Load configuration:
   Read config.json from the project root: ./.claude/config.json
   If missing or unreadable, use built-in defaults:
-    reportDir         = ./reports
-    reportFormat      = md
-    subfolderByDomain = true
+  - reportDir         = ./reports
+  - reportFormat      = md
+  - subfolderByDomain = true
+  - SKILL_NAME        = "dast"
 
 Resolve paths:
-  REPORT_BASE  = config.reportDir
+-  REPORT_BASE  = config.reportDir
     (relative paths resolve against the project root)
-  COMMANDS_DIR = {USER_HOME}/.claude/commands   # global, shared across projects
-    where USER_HOME = $HOME (Unix/macOS) or %USERPROFILE% (Windows)
+-  COMMANDS_DIR = {USER_HOME}/.claude/commands   # global, shared across projects where USER_HOME = $HOME (Unix/macOS) or %USERPROFILE% (Windows)
 
 Normalize the target from $ARGUMENTS:
 - TARGET = $ARGUMENTS

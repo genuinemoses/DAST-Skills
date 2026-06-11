@@ -6,15 +6,25 @@ You are executing a full XSS assessment covering Reflected, Stored, and DOM-base
 
 ---
 
-## Phase 1 — Normalize Target
+## Phase 1 — Normalize Target & Resolve Output
 
-Extract base domain and scheme from $ARGUMENTS. Set:
-- TARGET_URL = full URL
-- TARGET_DOMAIN = domain only
-- REPORT_DIR = C:\Users\Harikrishna_Valugond\Claude\reports\{TARGET_DOMAIN}
-- REPORT_FILE = {REPORT_DIR}\xss.md
+Load configuration:
+  Read config.json from the project root: ./.claude/config.json
+  If missing or unreadable, use built-in defaults:
+  - reportDir         = ./reports
+  - reportFormat      = md
+  - subfolderByDomain = true
 
-Create REPORT_DIR if it does not exist.
+Set:
+- SKILL_NAME    = "xss"
+- TARGET_URL    = full URL from $ARGUMENTS
+- TARGET_DOMAIN = host extracted from TARGET_URL
+- REPORT_BASE   = config.reportDir   # relative paths resolve against project root
+- REPORT_DIR    = subfolderByDomain ? {REPORT_BASE}/{TARGET_DOMAIN} : {REPORT_BASE}
+- REPORT_FILE   = {REPORT_DIR}/{SKILL_NAME}.{config.reportFormat}
+
+Ensure REPORT_DIR exists (create recursively if missing).
+Echo the resolved REPORT_FILE path before writing.
 
 ---
 

@@ -8,10 +8,24 @@ Search public sources for secrets, credentials, and sensitive data leaked for th
 
 ## Setup
 
+Load configuration:
+  Read config.json from the skill root (or ~/.claude/config.json).
+  If missing or unreadable, use built-in defaults:
+  - reportDir         = ~/Claude/reports
+  - reportFormat      = md
+  - subfolderByDomain = true
+
+Set:
+- SKILL_NAME    = "cloud-storage"
+- TARGET_URL    = $ARGUMENTS
 - TARGET_DOMAIN = domain only from $ARGUMENTS (strip scheme, path, port)
-- ORG_NAME = TARGET_DOMAIN with TLD stripped (e.g., `keragon.com` → `keragon`)
-- REPORT_DIR = C:\Users\Harikrishna_Valugond\Claude\reports\{TARGET_DOMAIN}
-- Create REPORT_DIR if it doesn't exist
+- ORG_NAME      = TARGET_DOMAIN with TLD stripped (e.g., `keragon.com` → `keragon`)
+- REPORT_BASE   = config.reportDir
+- REPORT_DIR    = subfolderByDomain ? {REPORT_BASE}/{TARGET_DOMAIN} : {REPORT_BASE}
+- REPORT_FILE   = {REPORT_DIR}/{SKILL_NAME}.{config.reportFormat}
+
+Ensure REPORT_DIR exists (create recursively if missing).
+Echo the resolved REPORT_FILE path before writing.
 
 ---
 

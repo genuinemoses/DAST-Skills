@@ -6,15 +6,25 @@ You are executing a full IDOR / Broken Object Level Authorization assessment. Wo
 
 ---
 
-## Phase 1 — Normalize Target
+## Phase 1 — Normalize Target & Resolve Output
+
+Load configuration:
+  Read config.json from the project root: ./.claude/config.json
+  If missing or unreadable, use built-in defaults:
+  - reportDir         = ./reports
+  - reportFormat      = md
+  - subfolderByDomain = true
 
 Set:
-- TARGET_URL = full URL from $ARGUMENTS
-- TARGET_DOMAIN = domain only
-- REPORT_DIR = C:\Users\Harikrishna_Valugond\Claude\reports\{TARGET_DOMAIN}
-- REPORT_FILE = {REPORT_DIR}\idor.md
+- SKILL_NAME    = "idor"
+- TARGET_URL    = $ARGUMENTS
+- TARGET_DOMAIN = host extracted from TARGET_URL
+- REPORT_BASE   = config.reportDir   # relative paths resolve against project root
+- REPORT_DIR    = subfolderByDomain ? {REPORT_BASE}/{TARGET_DOMAIN} : {REPORT_BASE}
+- REPORT_FILE   = {REPORT_DIR}/{SKILL_NAME}.{config.reportFormat}
 
-Create REPORT_DIR if it does not exist.
+Ensure REPORT_DIR exists (create recursively if missing).
+Echo the resolved REPORT_FILE path before writing.
 
 ---
 

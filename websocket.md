@@ -6,14 +6,26 @@ Execute a full WebSocket security assessment. Only confirmed findings get report
 
 ---
 
-## Phase 1 — Normalize Target
+## Phase 1 — Normalize Target & Resolve Output
+
+Load configuration:
+  Read config.json from the skill root (or ~/.claude/config.json).
+  If missing or unreadable, use built-in defaults:
+  - reportDir         = ~/Claude/reports
+  - reportFormat      = md
+  - subfolderByDomain = true
 
 Set:
-- TARGET_URL = $ARGUMENTS
-- TARGET_DOMAIN = domain only
-- WS_URL = ws://{TARGET_DOMAIN} or wss://{TARGET_DOMAIN}
-- REPORT_DIR = C:\Users\Harikrishna_Valugond\Claude\reports\{TARGET_DOMAIN}
-- REPORT_FILE = {REPORT_DIR}\websocket.md
+- SKILL_NAME    = "wesocket"
+- TARGET_URL    = $ARGUMENTS
+- TARGET_DOMAIN = host extracted from TARGET_URL
+- WS_URL        = ws://{TARGET_DOMAIN} or wss://{TARGET_DOMAIN}
+- REPORT_BASE   = config.reportDir
+- REPORT_DIR    = subfolderByDomain ? {REPORT_BASE}/{TARGET_DOMAIN} : {REPORT_BASE}
+- REPORT_FILE   = {REPORT_DIR}/{SKILL_NAME}.{config.reportFormat}
+
+Ensure REPORT_DIR exists (create recursively if missing).
+Echo the resolved REPORT_FILE path before writing.
 
 ---
 

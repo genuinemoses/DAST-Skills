@@ -6,15 +6,25 @@ You are executing a full SSRF assessment. Work autonomously through every phase 
 
 ---
 
-## Phase 1 — Normalize Target
+## Phase 1 — Normalize Target & Resolve Output
 
-Extract the base domain and scheme from $ARGUMENTS. If no scheme, assume https. Set:
-- TARGET_URL = full URL (e.g. https://target.com)
-- TARGET_DOMAIN = domain only (e.g. target.com)
-- REPORT_DIR = C:\Users\Harikrishna_Valugond\Claude\reports\{TARGET_DOMAIN}
-- REPORT_FILE = {REPORT_DIR}\ssrf.md
+Load configuration:
+  Read config.json from the skill root (or ~/.claude/config.json).
+  If missing or unreadable, use built-in defaults:
+  - reportDir         = ~/Claude/reports
+  - reportFormat      = md
+  - subfolderByDomain = true
 
-Create REPORT_DIR if it does not exist.
+Set:
+- SKILL_NAME    = "ssrf"
+- TARGET_URL    = full URL from $ARGUMENTS (e.g. https://target.com)
+- TARGET_DOMAIN = domain only extracted from TARGET_URL (e.g. target.com)
+- REPORT_BASE   = config.reportDir
+- REPORT_DIR    = subfolderByDomain ? {REPORT_BASE}/{TARGET_DOMAIN} : {REPORT_BASE}
+- REPORT_FILE   = {REPORT_DIR}/{SKILL_NAME}.{config.reportFormat}
+
+Ensure REPORT_DIR exists (create recursively if missing).
+Echo the resolved REPORT_FILE path before writing.
 
 ---
 
