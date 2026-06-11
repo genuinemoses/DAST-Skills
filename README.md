@@ -2,6 +2,35 @@
 
 A collection of autonomous Dynamic Application Security Testing (DAST) skills for Claude Code. Each skill covers a specific vulnerability class end-to-end — discovery, exploitation, confirmation, and report generation.
 
+## Setup
+ 
+### Configuration
+
+Report output is controlled by a project-level config file.
+
+Edit .claude/config.json and add the following lines to suit your project as shown below:
+
+```json
+{
+  "reportDir": "./reports",
+  "reportFormat": "md",
+  "subfolderByDomain": true
+}
+```
+
+### Options
+
+| Key | Type | Default | Description |
+| :-- | :-- | :-- | :-- |
+| reportDir | string | ./reports | Where reports are written (relative to project root). |
+| reportFormat | string | md | Report file extension/format. |
+| subfolderByDomain | boolean | true | Create a per-target subfolder under reportDir. |
+
+
+##### Notes
+- .claude/config.json is git-ignored — it's local to your machine.
+- Skill command files remain global at ~/.claude/commands (%USERPROFILE%\.claude\commands on Windows) and are shared across all projects.
+
 ## Usage
 
 Place all `.md` files in your Claude Code global commands directory:
